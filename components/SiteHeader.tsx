@@ -24,7 +24,7 @@ export function SiteHeader({
     locale === "zh-Hant"
       ? {
           split: "圖片分割",
-          resolution: "Match Ratio",
+          resolution: "尺寸配比",
           qrCode: "QR Code",
           raw2dng: "RAW 轉 DNG",
           tools: "工具",

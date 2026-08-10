@@ -1,7 +1,7 @@
 import type { Locale } from "@/i18n/routing";
 import { getMessages } from "@/i18n/messages";
 
-type ToolKey = "split" | "qr-code" | "raw2dng";
+type ToolKey = "split" | "match-ratio" | "qr-code" | "raw2dng";
 
 type ToolSeo = {
   title: string;
@@ -10,6 +10,7 @@ type ToolSeo = {
   features: string[];
   steps: string[];
   faqs: Array<{ question: string; answer: string }>;
+  example?: { title: string; source: string; physical: string; outcome: string; explanation: string };
 };
 
 const content: Record<ToolKey, ToolSeo> = {
@@ -23,6 +24,19 @@ const content: Record<ToolKey, ToolSeo> = {
       { question: "Does Image Splitter upload my image?", answer: "No. The image is decoded and split locally in your browser. It is not sent to a server." },
       { question: "How many rows and columns can I use?", answer: "You can create between 1 and 50 rows and between 1 and 50 columns." },
       { question: "Can I download the tiles individually?", answer: "Yes. Choose a ZIP archive for one download, or choose individual files to download each PNG or JPG tile separately." },
+    ],
+  },
+  "match-ratio": {
+    title: "Match a physical artwork ratio without wasting image resolution",
+    description: "When an image and its final physical work have different proportions, find the closest pixel dimensions that exactly fit the work's ratio.",
+    category: "Image and print workflow",
+    features: ["Match print sizes, frames, screens, and custom physical dimensions", "Choose a preferred pixel width or height", "Keep the exact aspect ratio while finding a practical output size", "Calculate locally in your browser with no account or upload"],
+    steps: ["Enter the original image dimensions in pixels.", "Enter the final artwork or print dimensions, using the same unit for both sides.", "Choose a pixel preference, such as even dimensions or multiples of 4.", "Use the recommended output dimensions to crop or export with the final artwork ratio."],
+    example: { title: "Example: make an image fit the finished work", source: "Original image: 4032 × 3024 px", physical: "Finished work: 59.4 × 42 cm", outcome: "Recommended: the closest practical pixel size at the 59.4 : 42 ratio", explanation: "The source image and finished work do not have the same proportions. Match Ratio keeps as much of the original resolution as practical, while producing dimensions that exactly match the finished work." },
+    faqs: [
+      { question: "When should I use Match Ratio?", answer: "Use it when your source image and the final artwork, print, or frame have different aspect ratios. It gives you a near-source pixel size that precisely matches the final work." },
+      { question: "Does it preserve the original image size?", answer: "It finds the closest matching dimensions, not necessarily the identical dimensions. The result preserves as much of the original resolution as practical while fitting the target ratio exactly." },
+      { question: "Does it resize or upload my image?", answer: "No. This is a ratio calculator. It only calculates dimensions locally in your browser and does not upload or change your files." },
     ],
   },
   "qr-code": {
@@ -62,6 +76,19 @@ const zhHantContent: Record<ToolKey, ToolSeo> = {
       { question: "圖片分割會上傳我的圖片嗎？", answer: "不會。圖片會在瀏覽器本機解碼與切割，不會傳送到伺服器。" },
       { question: "可以設定多少列與欄？", answer: "列數與欄數都可以設定為 1 到 50。" },
       { question: "可以逐一下載切割後的圖片嗎？", answer: "可以。你可以選擇一次下載 ZIP 壓縮檔，也可以選擇個別檔案，分別下載每張 PNG 或 JPG 圖片。" },
+    ],
+  },
+  "match-ratio": {
+    title: "尺寸配比 — 讓圖片精準符合實際作品比例，又盡量保留原始解析度",
+    description: "當原始圖片與最後作品的長寬比例不同時，找出最接近原始解析度、且完全符合實際作品比例的像素尺寸。",
+    category: "圖片與印刷工作流程",
+    features: ["適用於印刷品、相框、螢幕與任何自訂實際尺寸", "可指定偏好的像素寬度或像素高度", "保留完全一致的長寬比例，找出實用輸出尺寸", "瀏覽器本機換算，不需帳號也不會上傳檔案"],
+    steps: ["輸入原始圖片的像素寬度與高度。", "輸入最後作品或印刷品的實際寬度與高度，寬高使用相同單位。", "選擇像素尺寸偏好，例如偶數或 4 的倍數。", "依建議輸出尺寸裁切或匯出圖片，使其精準符合實際作品比例。"],
+    example: { title: "範例：讓圖片符合最後作品的比例", source: "原始圖片：4032 × 3024 px", physical: "實際作品：59.4 × 42 cm", outcome: "結果：找出最接近原始解析度、且符合 59.4 : 42 比例的合適尺寸", explanation: "原始圖片與實際作品的長寬比例不同。尺寸配比會在精準符合實際作品比例的前提下，盡量保留原始圖片的像素，不必反覆手動試算。" },
+    faqs: [
+      { question: "什麼時候會用到尺寸配比？", answer: "當原始圖片與最後作品、印刷品或相框的長寬比例不同時使用。它會找出接近原圖、但能精準符合最後作品比例的像素尺寸。" },
+      { question: "結果會保留原始圖片尺寸嗎？", answer: "它會找出最接近的尺寸，而不一定與原始尺寸完全相同；目標是在符合實際作品比例的前提下，盡量保留原始解析度。" },
+      { question: "尺寸配比會縮放或上傳我的圖片嗎？", answer: "不會。它是尺寸換算工具，只會在瀏覽器本機計算數值，不會上傳或修改你的檔案。" },
     ],
   },
   "qr-code": {
@@ -119,6 +146,7 @@ export function ToolSeoContent({ tool, locale = "en" }: { tool: ToolKey; locale?
     <JsonLd tool={tool} data={data} locale={locale} />
     <article className="tool-seo-content">
       <section className="seo-section seo-lede"><p className="kicker">{data.category.toUpperCase()}</p><h2>{data.title}</h2><p>{data.description} {labels.privacyLede}</p></section>
+      {data.example ? <section className="seo-section seo-example"><p className="kicker">{locale === "zh-Hant" ? "範例" : "EXAMPLE"}</p><h2>{data.example.title}</h2><div className="seo-example-flow"><strong>{data.example.source}</strong><span>↓</span><strong>{data.example.physical}</strong><span>↓</span><strong>{data.example.outcome}</strong></div><p>{data.example.explanation}</p></section> : null}
       <div className="seo-columns">
         <section className="seo-section"><p className="kicker">{labels.whatItDoes}</p><h2>{labels.focused}</h2><ul>{data.features.map((feature) => <li key={feature}>{feature}</li>)}</ul></section>
         <section className="seo-section"><p className="kicker">{labels.howTo}</p><h2>{labels.fourSteps}</h2><ol>{data.steps.map((step) => <li key={step}>{step}</li>)}</ol></section>

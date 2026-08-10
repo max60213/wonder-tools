@@ -8,6 +8,11 @@
 .seo-section p:not(.kicker), .seo-section li { color: var(--muted); line-height: 1.65; }
 .seo-lede { max-width: 760px; }
 .seo-lede p:last-child { max-width: 650px; margin-bottom: 0; font-size: 1.05rem; }
+.seo-example { border-top: 1px solid var(--line); }
+.seo-example-flow { display: grid; gap: 10px; margin: 26px 0; color: var(--ink); font-size: clamp(1.05rem, 2vw, 1.45rem); line-height: 1.25; }
+.seo-example-flow strong { max-width: 680px; }
+.seo-example-flow span { color: var(--signal); font-size: 1.45rem; }
+.seo-example p:last-child { max-width: 680px; margin-bottom: 0; }
 .seo-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 8vw, 120px); border-top: 1px solid var(--line); }
 .seo-section ul, .seo-section ol { display: grid; gap: 12px; margin: 0; padding-left: 1.2rem; }
 .seo-section li::marker { color: var(--signal); font-weight: 800; }

@@ -34,12 +34,12 @@
   margin: 0;
 }
 .resolution-section-heading > p:last-child:not(.kicker) {
-  max-width: 250px;
+  /* max-width: 250px; */
   margin: 0;
   color: var(--muted);
   font-size: 0.78rem;
   line-height: 1.45;
-  text-align: right;
+  /* text-align: right; */
 }
 .resolution-section-heading .nowrap-note {
   max-width: none;
