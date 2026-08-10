@@ -211,12 +211,14 @@
   .resolution-result {
     min-height: 500px;
   }
-  .resolution-section-heading {
-    display: block;
-  }
   .resolution-section-heading > p:last-child {
     margin-top: 6px;
     text-align: left;
+  }
+}
+@media (max-width: 1200px) {
+  .resolution-section-heading {
+    display: block;
   }
 }
 @media (max-width: 440px) {
