@@ -4,7 +4,7 @@
 }
 
 .seo-section { padding: 42px 0; }
-.seo-section h2 { max-width: 680px; margin: 0 0 16px; font-size: clamp(1.65rem, 3vw, 2.6rem); letter-spacing: -.055em; line-height: .98; }
+.seo-section h2 { max-width: 680px; margin: 0 0 16px; font-size: clamp(1.65rem, 3vw, 2.6rem); line-height: 1.2; }
 .seo-section p:not(.kicker), .seo-section li { color: var(--muted); line-height: 1.65; }
 .seo-lede { max-width: 760px; }
 .seo-lede p:last-child { max-width: 650px; margin-bottom: 0; font-size: 1.05rem; }
