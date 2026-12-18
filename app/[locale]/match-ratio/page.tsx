@@ -12,7 +12,7 @@ export async function generateMetadata({
   params: Promise<{ locale: Locale }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const zh = locale === "zh-Hant";
+  const zh = locale === "zh-TW";
   const title = zh
       ? "尺寸配比 — 依實際比例換算像素"
       : "Match Ratio — match physical ratios to pixels";
@@ -28,7 +28,7 @@ export default async function MatchRatioPage({
   params: Promise<{ locale: Locale }>;
 }) {
   const { locale } = await params;
-  const zh = locale === "zh-Hant";
+  const zh = locale === "zh-TW";
   return (
     <main>
       <SiteHeader locale={locale} active="resolution" />

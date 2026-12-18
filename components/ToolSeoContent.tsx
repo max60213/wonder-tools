@@ -120,7 +120,7 @@ const zhHantContent: Record<ToolKey, ToolSeo> = {
 const slugs: Record<ToolKey, string> = { split: "image-splitter", "match-ratio": "match-ratio", "qr-code": "qr-code", raw2dng: "raw2dng" };
 const toolNames: Record<Locale, Record<ToolKey, string>> = {
   en: { split: "Image Splitter", "match-ratio": "Match Ratio", "qr-code": "QR Code Generator", raw2dng: "RAW to DNG" },
-  "zh-Hant": { split: "圖片分割", "match-ratio": "尺寸配比", "qr-code": "QR Code 產生器", raw2dng: "RAW 轉 DNG" },
+  "zh-TW": { split: "圖片分割", "match-ratio": "尺寸配比", "qr-code": "QR Code 產生器", raw2dng: "RAW 轉 DNG" },
 };
 
 function JsonLd({ tool, data, locale }: { tool: ToolKey; data: ToolSeo; locale: Locale }) {
@@ -161,13 +161,13 @@ function JsonLd({ tool, data, locale }: { tool: ToolKey; data: ToolSeo; locale: 
 }
 
 export function ToolSeoContent({ tool, locale = "en" }: { tool: ToolKey; locale?: Locale }) {
-  const data = locale === "zh-Hant" ? zhHantContent[tool] : content[tool];
+  const data = locale === "zh-TW" ? zhHantContent[tool] : content[tool];
   const labels = getMessages(locale).seo;
   return <>
     <JsonLd tool={tool} data={data} locale={locale} />
     <article className="tool-seo-content">
       <section className="seo-section seo-lede"><p className="kicker">{data.category.toUpperCase()}</p><h2>{data.title}</h2><p>{data.description} {labels.privacyLede}</p></section>
-      {data.example ? <section className="seo-section seo-example"><p className="kicker">{locale === "zh-Hant" ? "範例" : "EXAMPLE"}</p><h2>{data.example.title}</h2><div className="seo-example-flow"><strong>{data.example.source}</strong><span>↓</span><strong>{data.example.physical}</strong><span>↓</span><strong>{data.example.outcome}</strong></div><p>{data.example.explanation}</p></section> : null}
+      {data.example ? <section className="seo-section seo-example"><p className="kicker">{locale === "zh-TW" ? "範例" : "EXAMPLE"}</p><h2>{data.example.title}</h2><div className="seo-example-flow"><strong>{data.example.source}</strong><span>↓</span><strong>{data.example.physical}</strong><span>↓</span><strong>{data.example.outcome}</strong></div><p>{data.example.explanation}</p></section> : null}
       <div className="seo-columns">
         <section className="seo-section"><p className="kicker">{labels.whatItDoes}</p><h2>{labels.focused}</h2><ul>{data.features.map((feature) => <li key={feature}>{feature}</li>)}</ul></section>
         <section className="seo-section"><p className="kicker">{labels.howTo}</p><h2>{labels.fourSteps}</h2><ol>{data.steps.map((step) => <li key={step}>{step}</li>)}</ol></section>

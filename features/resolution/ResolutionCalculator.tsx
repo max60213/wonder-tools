@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 
 type Preference = "1" | "2" | "4" | "8" | "10-preferred" | "16";
 type GrowthLimit = "none" | "source" | "percentage";
-type Language = "en" | "zh-Hant";
+type Language = "en" | "zh-TW";
 
 type Result = {
   width: number;
@@ -30,7 +30,7 @@ const copy = {
     multiple: "Both sides are multiples of {value}", closest: "Closest whole-pixel size",
     limit: "OUTPUT LIMIT", limitNone: "No limit", limitSource: "Do not exceed source", limitPercentage: "Custom maximum increase", percentage: "Maximum increase per side (%)", invalidPercentage: "Enter a non-negative percentage.",
   },
-  "zh-Hant": {
+  "zh-TW": {
     source: "原始像素", physical: "實際比例", preference: "像素尺寸偏好",
     width: "寬度", height: "高度", units: "使用任一相同單位", calculate: "Match Ratio",
     reset: "重設範例", result: "建議輸出尺寸", exact: "精確比例", preferenceResult: "偏好結果",

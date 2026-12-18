@@ -21,7 +21,7 @@ export function SiteHeader({
 }) {
   const pathname = usePathname();
   const labels =
-    locale === "zh-Hant"
+    locale === "zh-TW"
       ? {
           split: "圖片分割",
           resolution: "尺寸配比",
@@ -44,9 +44,9 @@ export function SiteHeader({
           english: "English",
           traditionalChinese: "繁體中文",
         };
-  const otherLocale = locale === "en" ? "zh-Hant" : "en";
+  const otherLocale = locale === "en" ? "zh-TW" : "en";
   const pathWithoutLocale =
-    pathname.replace(/^\/(en|zh-Hant)(?=\/|$)/, "") || "/";
+    pathname.replace(/^\/(en|zh-TW)(?=\/|$)/, "") || "/";
   const languageHref = `/${otherLocale}${pathWithoutLocale}`;
   return (
     <header className={`site-header ${styles.header}`}>

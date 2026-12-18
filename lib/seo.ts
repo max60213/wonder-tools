@@ -6,7 +6,7 @@ export const SITE_NAME = "Wonder Tools";
 
 export type PageKey = "home" | "image-splitter" | "match-ratio" | "qr-code" | "raw2dng";
 
-const ogLocale: Record<Locale, string> = { en: "en_US", "zh-Hant": "zh_TW" };
+const ogLocale: Record<Locale, string> = { en: "en_US", "zh-TW": "zh_TW" };
 
 export function pagePath(locale: Locale, page: PageKey) {
   return page === "home" ? `/${locale}/` : `/${locale}/${page}/`;
