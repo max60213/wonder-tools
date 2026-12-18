@@ -117,26 +117,47 @@ const zhHantContent: Record<ToolKey, ToolSeo> = {
   },
 };
 
+const slugs: Record<ToolKey, string> = { split: "image-splitter", "match-ratio": "match-ratio", "qr-code": "qr-code", raw2dng: "raw2dng" };
+const toolNames: Record<Locale, Record<ToolKey, string>> = {
+  en: { split: "Image Splitter", "match-ratio": "Match Ratio", "qr-code": "QR Code Generator", raw2dng: "RAW to DNG" },
+  "zh-Hant": { split: "圖片分割", "match-ratio": "尺寸配比", "qr-code": "QR Code 產生器", raw2dng: "RAW 轉 DNG" },
+};
+
 function JsonLd({ tool, data, locale }: { tool: ToolKey; data: ToolSeo; locale: Locale }) {
-  const url = `https://tools.wonderstudio.tw/${locale}/${tool === "qr-code" ? "qr-code" : tool}/`;
+  const origin = "https://tools.wonderstudio.tw";
+  const url = `${origin}/${locale}/${slugs[tool]}/`;
+  const name = toolNames[locale][tool];
   const application = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    name: data.title,
+    name,
+    headline: data.title,
     url,
+    inLanguage: locale,
     description: data.description,
     applicationCategory: data.category,
     operatingSystem: "Any",
     browserRequirements: "Requires JavaScript and a modern browser",
+    isAccessibleForFree: true,
+    publisher: { "@type": "Organization", name: "Wonder Studio", url: "https://wonderstudio.tw" },
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  };
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Wonder Tools", item: `${origin}/${locale}/` },
+      { "@type": "ListItem", position: 2, name, item: url },
+    ],
   };
   const faq = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    inLanguage: locale,
     mainEntity: data.faqs.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })),
   };
 
-  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(application) }} /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }} /></>;
+  return <>{[application, breadcrumb, faq].map((item, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(item) }} />)}</>;
 }
 
 export function ToolSeoContent({ tool, locale = "en" }: { tool: ToolKey; locale?: Locale }) {

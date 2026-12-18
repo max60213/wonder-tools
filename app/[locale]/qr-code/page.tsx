@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ToolFrame } from "@/components/ToolFrame";
 import { QrCodeTool } from "@/features/qr-code/QrCodeTool";
@@ -13,11 +14,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = getMessages(locale).qr;
-  return {
-    title: t.metadataTitle,
-    description: t.metadataDescription,
-    alternates: { canonical: `/${locale}/qr-code/` },
-  };
+  return buildMetadata({ locale, page: "qr-code", title: t.metadataTitle, description: t.metadataDescription });
 }
 export default async function QrCodePage({
   params,

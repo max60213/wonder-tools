@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ToolFrame } from "@/components/ToolFrame";
 import { ResolutionCalculator } from "@/features/resolution/ResolutionCalculator";
@@ -12,15 +13,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const zh = locale === "zh-Hant";
-  return {
-    title: zh
+  const title = zh
       ? "尺寸配比 — 依實際比例換算像素"
-      : "Match Ratio — match physical ratios to pixels",
-    description: zh
+      : "Match Ratio — match physical ratios to pixels";
+  const description = zh
       ? "在瀏覽器本機找出完全符合實際比例且最接近原圖的像素尺寸。"
-      : "Find a practical pixel resolution that exactly matches a physical ratio, locally in your browser.",
-    alternates: { canonical: `/${locale}/match-ratio/` },
-  };
+      : "Find a practical pixel resolution that exactly matches a physical ratio, locally in your browser.";
+  return buildMetadata({ locale, page: "match-ratio", title, description });
 }
 
 export default async function MatchRatioPage({

@@ -1,24 +1,30 @@
 import type { MetadataRoute } from "next";
 import { locales } from "@/i18n/routing";
+import { SITE_ORIGIN, pagePath, type PageKey } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
-const origin = "https://tools.wonderstudio.tw";
+const pages: Array<{ page: PageKey; priority: number }> = [
+  { page: "home", priority: 1 },
+  { page: "image-splitter", priority: 0.9 },
+  { page: "match-ratio", priority: 0.9 },
+  { page: "qr-code", priority: 0.9 },
+  { page: "raw2dng", priority: 0.9 },
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const localized = locales.flatMap((locale) => [
-    { url: `${origin}/${locale}/`, changeFrequency: "monthly" as const, priority: 1 },
-    { url: `${origin}/${locale}/image-splitter/`, changeFrequency: "monthly" as const, priority: 0.9 },
-    { url: `${origin}/${locale}/match-ratio/`, changeFrequency: "monthly" as const, priority: 0.9 },
-    { url: `${origin}/${locale}/qr-code/`, changeFrequency: "monthly" as const, priority: 0.9 },
-    { url: `${origin}/${locale}/raw2dng/`, changeFrequency: "monthly" as const, priority: 0.9 },
-  ]);
-  return [
-    { url: `${origin}/`, changeFrequency: "monthly", priority: 1 },
-    { url: `${origin}/image-splitter/`, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${origin}/match-ratio/`, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${origin}/qr-code/`, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${origin}/raw2dng/`, changeFrequency: "monthly", priority: 0.9 },
-    ...localized,
-  ];
+  const lastModified = new Date();
+  return pages.flatMap(({ page, priority }) => {
+    const languages: Record<string, string> = Object.fromEntries(
+      locales.map((l) => [l, `${SITE_ORIGIN}${pagePath(l, page)}`]),
+    );
+    languages["x-default"] = `${SITE_ORIGIN}${pagePath("en", page)}`;
+    return locales.map((locale) => ({
+      url: `${SITE_ORIGIN}${pagePath(locale, page)}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority,
+      alternates: { languages },
+    }));
+  });
 }

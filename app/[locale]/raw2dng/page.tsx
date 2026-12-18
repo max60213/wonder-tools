@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ToolFrame } from "@/components/ToolFrame";
 import { Raw2DngTool } from "@/features/raw2dng/Raw2DngTool";
@@ -13,11 +14,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = getMessages(locale).raw;
-  return {
-    title: t.metadataTitle,
-    description: t.metadataDescription,
-    alternates: { canonical: `/${locale}/raw2dng/` },
-  };
+  return buildMetadata({ locale, page: "raw2dng", title: t.metadataTitle, description: t.metadataDescription });
 }
 export default async function Raw2DngPage({
   params,
